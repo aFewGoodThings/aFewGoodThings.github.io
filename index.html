@@ -1,7 +1,618 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>A Few Good Things</title>
+<meta name="description" content="Sixteen well-made everyday objects, recommended by Seth and Ethan Forsgren." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+</style>
+<style>
+  :root{
+    color-scheme: light dark;
+    --paper:#f2f2ef; --ink:#17181a; --muted:#62646a; --rule:#17181a;
+    --hair:#cfcfc9; --accent:#1d35b8; --plate:#ffffff; --hover:#e8e8e2;
+    --serif:"Newsreader", Georgia, "Times New Roman", serif;
+    --mono:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --paper:#131518; --ink:#e9e9e2; --muted:#9a9da6; --rule:#e9e9e2;
+      --hair:#33363d; --accent:#93a5ff; --plate:#ffffff; --hover:#1d2026; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
+    font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  #progress{position:fixed;inset:0 auto auto 0;height:3px;width:0;background:var(--accent);z-index:50}
+
+  /* ---- masthead ---- */
+  .topline{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+    padding:18px 0 14px;border-bottom:1px solid var(--rule)}
+  .topline .xyz{color:var(--accent)}
+  .masthead{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center;
+    padding:64px 0 72px}
+  h1{margin:0;font-weight:500;font-size:clamp(64px,9.5vw,132px);line-height:.92;letter-spacing:-.02em}
+  h1 em{font-style:italic;font-weight:400}
+  .standfirst{margin:34px 0 0;font-size:22px;line-height:1.45;max-width:30em}
+  .standfirst .by{color:var(--muted)}
+  .epigraph{margin:30px 0 0;padding-top:18px;border-top:1px solid var(--hair);
+    font-style:italic;font-size:19px;max-width:28em}
+  .epigraph cite{display:block;margin-top:8px;font-style:normal;font-family:var(--mono);
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .hero-plate{margin:0}
+  .hero-plate .plate-img{aspect-ratio:4/5}
+  .plate-img{background:var(--plate);border:1px solid var(--hair);display:flex;
+    align-items:center;justify-content:center;overflow:hidden}
+  .plate-img img{width:100%;height:100%;object-fit:contain}
+  figcaption{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted);padding-top:10px;line-height:1.6}
+
+  /* ---- index ---- */
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+    border-top:3px solid var(--rule);padding:16px 0 6px}
+  .section-head h2{margin:0;font-family:var(--mono);font-size:12px;font-weight:500;
+    letter-spacing:.18em;text-transform:uppercase}
+  .section-head span{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .ix{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;margin-bottom:20px}
+  .ix-row{display:grid;grid-template-columns:38px 56px 1fr 20px;align-items:center;gap:16px;
+    text-decoration:none;padding:12px 8px;border-bottom:1px solid var(--hair);min-height:64px}
+  .ix-row:hover{background:var(--hover)}
+  .ix-row:hover .ix-title{color:var(--accent)}
+  .ix-num{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+  .ix-thumb{background:var(--plate);border:1px solid var(--hair);width:56px;height:56px;
+    display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .ix-thumb img{width:100%;height:100%;object-fit:contain}
+  .ix-title{font-size:20px;line-height:1.2;font-weight:500}
+  .ix-arrow{font-family:var(--mono);font-size:13px;color:var(--muted);text-align:right}
+
+  /* ---- entries ---- */
+  .entry{padding-top:84px;scroll-margin-top:12px}
+  .entry-head{border-top:3px solid var(--rule);padding-top:18px;display:grid;
+    grid-template-columns:150px 1fr;gap:28px;align-items:start}
+  .entry-num{font-family:var(--mono);font-size:15px;padding-top:14px}
+  .entry-num .of{color:var(--muted)}
+  .entry h2{margin:0;font-weight:500;font-size:clamp(36px,4.6vw,58px);line-height:1.02;
+    letter-spacing:-.015em;max-width:16em}
+  .entry-grid{display:grid;grid-template-columns:5fr 6fr;gap:64px;margin-top:40px;align-items:start}
+  .plate{margin:0;position:sticky;top:28px}
+  .plate .plate-img{aspect-ratio:1/1}
+  .entry-body{max-width:34em}
+  .entry-body p{margin:0 0 1.15em;font-size:20px;line-height:1.62}
+  .entry-body p:first-child::first-letter{
+    font-size:3.1em;line-height:.82;float:left;padding:6px 12px 0 0;font-weight:500}
+  .buys{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;padding-top:22px;border-top:1px solid var(--hair)}
+  .buy{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;
+    text-decoration:none;border:1px solid var(--rule);padding:13px 18px;min-height:44px;
+    display:inline-flex;align-items:center;gap:8px}
+  .buy:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+  .next{display:flex;flex-direction:column;gap:4px;text-decoration:none;margin-top:64px;
+    padding:20px 8px;border-top:1px solid var(--hair);min-height:44px}
+  .next:hover{background:var(--hover)}
+  .next span{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .next strong{font-weight:500;font-size:26px;line-height:1.15}
+  .next:hover strong{color:var(--accent)}
+
+  footer{margin-top:90px;border-top:3px solid var(--rule);padding:26px 0 64px;
+    display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer .f-title{font-size:30px;font-weight:500;line-height:1.1}
+  footer .f-title em{font-style:italic;font-weight:400}
+  footer .f-meta{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted);line-height:2;text-align:right}
+  footer a{color:var(--accent);text-decoration:none;padding:6px 0}
+
+  @media (max-width:860px){
+    .wrap{padding:0 20px}
+    .masthead{grid-template-columns:1fr;gap:40px;padding:44px 0 56px}
+    .hero-plate .plate-img{aspect-ratio:1/1}
+    .ix{grid-template-columns:1fr}
+    .entry{padding-top:64px}
+    .entry-head{grid-template-columns:1fr;gap:10px}
+    .entry-num{padding-top:0}
+    .entry-grid{grid-template-columns:1fr;gap:30px;margin-top:28px}
+    .plate{position:static}
+    .plate .plate-img{aspect-ratio:auto}
+    .plate .plate-img img{height:auto;max-height:420px}
+    .entry-body p{font-size:19px}
+    footer .f-meta{text-align:left}
+  }
+</style>
+</head>
 <body>
-<h1>Hello World</h1>
-<p>I'm hosted with GitHub Pages.</p>
+<div id="progress" aria-hidden="true"></div>
+<div class="wrap">
+
+  <div class="topline">
+    <span>afewgoodthings<span class="xyz">.xyz</span></span>
+    <span>Sixteen objects</span>
+    <span>Seth &amp; Ethan Forsgren</span>
+  </div>
+
+  <header class="masthead">
+    <div>
+      <h1>A Few<br><em>Good</em> Things</h1>
+      <p class="standfirst">Sixteen well-made everyday objects — pens, sheets, shears, a spoon worth stealing — <span class="by">recommended, at length and without hedging, by two brothers.</span></p>
+      <p class="epigraph">“It is simple. It is beautiful. It is functional. And, in addition to these things, it is the right price.”
+        <cite>On the BiC Cristal, № 01</cite></p>
+    </div>
+    <figure class="hero-plate">
+      <div class="plate-img"><img src="assets/bic.jpg" alt="A BiC Cristal ballpoint pen with its clear hexagonal barrel, cap off"></div>
+      <figcaption>Fig. 01 — The pen that exemplifies the collection</figcaption>
+    </figure>
+  </header>
+
+  <nav id="index" aria-label="Index of things">
+    <div class="section-head"><h2>The Index</h2><span>01 – 16</span></div>
+    <div class="ix">
+        <a class="ix-row" href="#bic">
+          <span class="ix-num">01</span>
+          <span class="ix-thumb"><img src="assets/bic.jpg" alt="" loading="lazy"></span>
+          <span class="ix-title">BiC Cristal Ballpoint</span>
+          <span class="ix-arrow" aria-hidden="true">↓</span>
+        </a>
+        <a class="ix-row" href="#signo">
+          <span class="ix-num">02</span>
+          <span class="ix-thumb"><img src="assets/signo.jpg" alt="" loading="lazy"></span>
+          <span class="ix-title">Uniball Signo 0.38</span>
+          <span class="ix-arrow" aria-hidden="true">↓</span>
+        </a>
+        <a class="ix-row" href="#rotring">
+          <span class="ix-num">03</span>
+          <span class="ix-thumb"><img src="assets/rotring.jpg" alt="" loading="lazy"></span>
+          <span class="ix-title">Rotring Rapid Pro</span>
+          <span class="ix-arrow" aria-hidden="true">↓</span>
+        </a>
+        <a class="ix-row" href="#crane">
+          <span class="ix-num">04</span>
+          <span class="ix-thumb"><img src="assets/crane.jpg" alt="" loading="lazy"></span>
+          <span class="ix-title">Crane &amp; Co Cards</span>
+          <span class="ix-arrow" aria-hidden="true">↓</span>
+        </a>
+        <a class="ix-row" href="#pina">
+          <span class="ix-num">05</span>
+          <span class="ix-thumb"><img src="assets/pina.jpg" alt="" loading="lazy"></span>
+          <span class="ix-title">Pina Zangaro Folder</span>
+          <span class="ix-arrow" aria-hidden="true">↓</span>
+        </a>
+        <a class="ix-row" href="#mission">
+          <span class="ix-num">06</span>
+          <span class="ix-thumb"><img src="assets/mission.jpg" alt="" loading="lazy"></span>
+          <span class="ix-title">Mission Workshop Tool Roll</span>
+          <span class="ix-arrow" aria-hidden="true">↓</span>
+        </a>
+        <a class="ix-row" href="#sheets">
+          <span class="ix-num">07</span>
+          <span class="ix-thumb"><img src="assets/sheets.jpg" alt="" loading="lazy"></span>
+          <span class="ix-title">L. L. Bean Egyptian Cotton Percale or Vintage French Metis Linen Sheets</span>
+          <span class="ix-arrow" aria-hidden="true">↓</span>
+        </a>
+        <a class="ix-row" href="#herban">
+          <span class="ix-num">08</span>
+          <span class="ix-thumb"><img src="assets/herban.jpg" alt="" loading="lazy"></span>
+          <span class="ix-title">Herban Cowboy Deodorant - Dusk</span>
+          <span class="ix-arrow" aria-hidden="true">↓</span>
+        </a>
+        <a class="ix-row" href="#klatch">
+          <span class="ix-num">09</span>
+          <span class="ix-thumb"><img src="assets/klatch.jpg" alt="" loading="lazy"></span>
+          <span class="ix-title">Klatch Coffee - WBC World&#x27;s Best Espresso</span>
+          <span class="ix-arrow" aria-hidden="true">↓</span>
+        </a>
+        <a class="ix-row" href="#lulu">
+          <span class="ix-num">10</span>
+          <span class="ix-thumb"><img src="assets/lulu.jpg" alt="" loading="lazy"></span>
+          <span class="ix-title">Lululemon Surge Jogger</span>
+          <span class="ix-arrow" aria-hidden="true">↓</span>
+        </a>
+        <a class="ix-row" href="#westcott">
+          <span class="ix-num">11</span>
+          <span class="ix-thumb"><img src="assets/westcott.jpg" alt="" loading="lazy"></span>
+          <span class="ix-title">Westcott Clear Ruler</span>
+          <span class="ix-arrow" aria-hidden="true">↓</span>
+        </a>
+        <a class="ix-row" href="#kai">
+          <span class="ix-num">12</span>
+          <span class="ix-thumb"><img src="assets/kai.jpg" alt="" loading="lazy"></span>
+          <span class="ix-title">Kai 8” Dressmaking Shears 5210</span>
+          <span class="ix-arrow" aria-hidden="true">↓</span>
+        </a>
+        <a class="ix-row" href="#coach">
+          <span class="ix-num">13</span>
+          <span class="ix-thumb"><img src="assets/coach.jpg" alt="" loading="lazy"></span>
+          <span class="ix-title">Vintage Coach Water Buffalo Wallets and Purses</span>
+          <span class="ix-arrow" aria-hidden="true">↓</span>
+        </a>
+        <a class="ix-row" href="#duralex">
+          <span class="ix-num">14</span>
+          <span class="ix-thumb"><img src="assets/duralex.jpg" alt="" loading="lazy"></span>
+          <span class="ix-title">Duralex Glasses</span>
+          <span class="ix-arrow" aria-hidden="true">↓</span>
+        </a>
+        <a class="ix-row" href="#calder">
+          <span class="ix-num">15</span>
+          <span class="ix-thumb"><img src="assets/calder.jpg" alt="" loading="lazy"></span>
+          <span class="ix-title">Calder 10 Inch Stirring Spoon #4010</span>
+          <span class="ix-arrow" aria-hidden="true">↓</span>
+        </a>
+        <a class="ix-row" href="#imabari">
+          <span class="ix-num">16</span>
+          <span class="ix-thumb"><img src="assets/imabari.jpg" alt="" loading="lazy"></span>
+          <span class="ix-title">Imabari Waffled Bath Towels</span>
+          <span class="ix-arrow" aria-hidden="true">↓</span>
+        </a>
+        
+    </div>
+  </nav>
+
+  <main>
+
+    <article class="entry" id="bic">
+      <header class="entry-head">
+        <span class="entry-num">01<span class="of"> / 16</span></span>
+        <h2>BiC Cristal Ballpoint</h2>
+      </header>
+      <div class="entry-grid">
+        <figure class="plate">
+          <div class="plate-img"><img src="assets/bic.jpg" alt="A BiC Cristal ballpoint pen with its clear hexagonal barrel, cap off" loading="lazy"></div>
+          <figcaption>Fig. 01 — BiC Cristal Ballpoint</figcaption>
+        </figure>
+        <div class="entry-body">
+          <p>The BiC Cristal exemplifies the merits of this collection. It is simple. It is beautiful. It is functional. And, in addition to these things, it is the right price.</p>
+          <p>Some people may look at this pen and say, “why, that’s one of those cheap pens from check-out line at the grocer!” But to ignore it because it is cheap is a mistake that a monied sleeze-brain would make: assuming that because a t-shirt is more expensive, it is better.</p>
+          <p>Sure, this pen is cheap, but shouldn’t most pens be cheap? It’s a pen! You’re going to lose 5 of them in the seat-cushion of your car this year, and your co-workers will steal at least 10 more by the end of the week. This is a pen you won’t cry over when you lose it. And yet, if you sit with it while waiting for your computer to boot up, you might begin to appreciate that its better than most pens.</p>
+          <p>It’s simple, but it’s not boring. When BiC designed the first mass-produced ballpoint pen, they wanted to show off its radically new mechanism and so made the canister translucent, which doubles as a practical way to see how much ink is left inside (if you ever manage to hold on to one for long enough to see the ink expire). The canister is also hexagonal, like a pencil, to make it feel familiar to its audience, but doubling as the cutting for this “crystal” specimen.</p>
+          <p>You may even say the cap is beautiful. It looks like a fun lollipop. And sure enough, many children thought it was a lollipop, because, shortly after it was released, BiC had to chop the tips off of all the caps. That way, when swallowed, they would not completely occlude a child’s airway… And that’s why pen caps have holes in them to this day!</p>
+          <p>On the whole, this pen is both humble and elegant. Think about it a lot, or not at all. It writes, which is what a pen should do.</p>
+          
+        </div>
+      </div>
+      <a class="next" href="#signo"><span>Next · 02</span><strong>Uniball Signo 0.38</strong></a>
+    </article>
+
+    <article class="entry" id="signo">
+      <header class="entry-head">
+        <span class="entry-num">02<span class="of"> / 16</span></span>
+        <h2>Uniball Signo 0.38</h2>
+      </header>
+      <div class="entry-grid">
+        <figure class="plate">
+          <div class="plate-img"><img src="assets/signo.jpg" alt="A fan of black Uni-ball Signo 0.38 gel pens" loading="lazy"></div>
+          <figcaption>Fig. 02 — Uniball Signo 0.38</figcaption>
+        </figure>
+        <div class="entry-body">
+          <p>For those of you looking for a step up from the BiC Cristal—perhaps for personal use, or for taking notes in class, or for sketching—the Uniball Signo, in a 0.38mm width, will become the workhorse of your desk.</p>
+          <p>Similar to the BiC Cristal, this pen won’t break the bank. It integrates, however, the very best of modern ink and rollerball technology. To be honest, I have no idea what those technologies are, but I have tried a lot of pens, and this one writes the best among them, on the widest array of papers, and with an accuracy that you could use to draft detailed circuitry or physics problems.</p>
+          <p>The balance between most modern pens is between those that are accurate but scratchy, and those that are smooth but bleeding. The Uniball Signo somehow strikes both smooth and accurate. The capped version is better than the clicker version, though the clicker is nice if you’re someone who routinely loses your caps. It also comes in a wonderful array of colors, including Black-Blue, which is a perfect navy for writing cards or letters. Most of the time I stick to the traditional black, blue, red, and green—but I enjoy having the off-primary tones available if I’m feeling wild!</p>
+          
+        </div>
+      </div>
+      <a class="next" href="#rotring"><span>Next · 03</span><strong>Rotring Rapid Pro</strong></a>
+    </article>
+
+    <article class="entry" id="rotring">
+      <header class="entry-head">
+        <span class="entry-num">03<span class="of"> / 16</span></span>
+        <h2>Rotring Rapid Pro</h2>
+      </header>
+      <div class="entry-grid">
+        <figure class="plate">
+          <div class="plate-img"><img src="assets/rotring.jpg" alt="A silver Rotring Rapid Pro mechanical pencil" loading="lazy"></div>
+          <figcaption>Fig. 03 — Rotring Rapid Pro</figcaption>
+        </figure>
+        <div class="entry-body">
+          <p>Many of you readers may not give two shits about a mechanical pencil. That’s because you didn’t retrace your way through the shelves of your local art store every other weekend dreaming of how you would draft the plans for a refurbished concord jet, or a new house over falling water that could rival Frank Lloyd Wright’s.</p>
+          <p>The weight of a metal drafting pencil in your hand elevates your dreams, even if, like me, you never became an architect.</p>
+          <p>The price range of drafting pencils ranges widely, and the Rotring Rapid Pro sits just beyond the bound of what I think reasonable (especially since I’m not actually drafting anything). But indulging in a little extravagance can be fun once in a while.</p>
+          <p>And, even if money was no object, I would gladly choose the Rotring Pro over pencils twice it’s price.</p>
+          <p>First of all, it’s tip is retractable, which is a marvel for someone like me who wants to put a drafting pencil in their pocket without tearing holes in every pair of pants. Second, it is lighter than most drafting pencils in its class, which makes it easier to write words instead of just drawing straight lines, which is what most drafting pencils are designed to do. It’s cross-hatched collar is also finer than most drafting pencils, making it feel more comfortable and less industrial, especially over longer sessions.</p>
+          <p>Buy one and treasure it. You probably won’t be drafting a new Eiffel Tower. But you could. If you needed to.</p>
+          <div class="buys"><a class="buy" href="https://www.amazon.com/rOtring-1904260-Rapid-Mechanical-Pencil/dp/B0055ZV8LK/ref=asc_df_B0055ZV8LK/" target="_blank" rel="noopener">Buy it — Amazon <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+      <a class="next" href="#crane"><span>Next · 04</span><strong>Crane &amp; Co Cards</strong></a>
+    </article>
+
+    <article class="entry" id="crane">
+      <header class="entry-head">
+        <span class="entry-num">04<span class="of"> / 16</span></span>
+        <h2>Crane &amp; Co Cards</h2>
+      </header>
+      <div class="entry-grid">
+        <figure class="plate">
+          <div class="plate-img"><img src="assets/crane.jpg" alt="A blank Crane flat correspondence card with its envelope" loading="lazy"></div>
+          <figcaption>Fig. 04 — Crane &amp; Co Cards</figcaption>
+        </figure>
+        <div class="entry-body">
+          <p>Take all the stationary you have right now and throw it in the trash. Then buy a stack of these cards and clear your calendar. You have some memos to send!</p>
+          <p>The problem with much of your old stationary was that it involved folding cards. Folding cards are awful. They hang like limp window-shades on your recipient’s fridge. The outside says something dumb, like “Happy Birthday, To YOU!” and you decided to use it even though it wasn’t their birthday because it was the closest thing to an anniversary card in the sad pile of tasteless cards that you’ve collected.</p>
+          <p>Trash all of that stationary right now and build whatever creativity or confidence you need to write your own fucking card.</p>
+          <p>Write something silly, or tender, or at least accurate on one side, and then write a real letter to them on the other. Slip it in the envelope and let your addressee open it up and enjoy a solid piece of cardstock. There are other cardstocks, but we find that this one strikes the right balance of “take me seriously” and not “I am a paper snob; be careful because if you hold this card for too long it will disintegrate.”</p>
+          <p>You can make a knocking sound with this card on a table. Let your words carry some weight.</p>
+          
+        </div>
+      </div>
+      <a class="next" href="#pina"><span>Next · 05</span><strong>Pina Zangaro Folder</strong></a>
+    </article>
+
+    <article class="entry" id="pina">
+      <header class="entry-head">
+        <span class="entry-num">05<span class="of"> / 16</span></span>
+        <h2>Pina Zangaro Folder</h2>
+      </header>
+      <div class="entry-grid">
+        <figure class="plate">
+          <div class="plate-img"><img src="assets/pina.jpg" alt="A Pina Zangaro aluminum folder standing upright" loading="lazy"></div>
+          <figcaption>Fig. 05 — Pina Zangaro Folder</figcaption>
+        </figure>
+        <div class="entry-body">
+          <p>The Pina Zangaro Aluminum Folder is a gem I found in an arts store during college in St. Paul, Minnesota.</p>
+          <p>Together with my tool roll, it has become the foundation for my personal organization.</p>
+          <p>What is the problem with a regular folder? They wrinkle your papers! There’s absolutely nothing worse than printing off a proposal and carrying it across town, only to have to flatten the edges before handing it to your boss. This aluminum folder fixes this problem.</p>
+          <p>It also fixes the problem of you trying to file too many papers into your plastic five star, because once there’s too many papers in this aluminum folder, it simply won’t close, effectively informing you that it’s time to thin the herd.</p>
+          <p>If I can get heady for a moment: this is a great example of one way the physical world can help you trim the hedges of your mind. In the digital world, space is limitless, and your to-do list can extend forever. Within this folder, you can only do so many things. When I was in college, I covered the inside of the lid with sticky notes that had my to do lists on them—one for every class. If I ran out of space on the sticky note, I had to cross some things off and re-write the sticky note—my own little punishment for not finishing all the tasks fast enough.</p>
+          <p>But back to the folder: This folder does all this while also looking damn-impressive when you slap it down on the conference table. Your colleagues will think it’s your computer—but you didn’t bring your computer to this meeting… you brought your folder! And you’re going to take some fucking notes!</p>
+          
+        </div>
+      </div>
+      <a class="next" href="#mission"><span>Next · 06</span><strong>Mission Workshop Tool Roll</strong></a>
+    </article>
+
+    <article class="entry" id="mission">
+      <header class="entry-head">
+        <span class="entry-num">06<span class="of"> / 16</span></span>
+        <h2>Mission Workshop Tool Roll</h2>
+      </header>
+      <div class="entry-grid">
+        <figure class="plate">
+          <div class="plate-img"><img src="assets/mission.jpg" alt="A Mission Workshop tool roll laid open with its compartments" loading="lazy"></div>
+          <figcaption>Fig. 06 — Mission Workshop Tool Roll</figcaption>
+        </figure>
+        <div class="entry-body">
+          <p>This tool roll was not designed for this task. It was designed for bike tools. But it is perfect for your life’s accessories.</p>
+          <p>It can hold all your life’s instruments and dongles, and it does so in a quick and quiet roll that you can throw in your backpack, open on your desk, and wrap back up again in less than a second.</p>
+          <p>Get creative with it. I keep an extra pair of contacts and some ibuprofen in one of the small compartments. Some change for meters in the other. In the center storage are my writing utensils, and in the larger pocket are my power cables and VGA cable, etc. Stop scrounging around in the bottom of your backpack looking for your eyeglass cleaner, you have a place for that now.</p>
+          
+        </div>
+      </div>
+      <a class="next" href="#sheets"><span>Next · 07</span><strong>L. L. Bean Egyptian Cotton Percale or Vintage French Metis Linen Sheets</strong></a>
+    </article>
+
+    <article class="entry" id="sheets">
+      <header class="entry-head">
+        <span class="entry-num">07<span class="of"> / 16</span></span>
+        <h2>L. L. Bean Egyptian Cotton Percale or Vintage French Metis Linen Sheets</h2>
+      </header>
+      <div class="entry-grid">
+        <figure class="plate">
+          <div class="plate-img"><img src="assets/sheets.jpg" alt="Folded white cotton percale sheets" loading="lazy"></div>
+          <figcaption>Fig. 07 — L. L. Bean Egyptian Cotton Percale or Vintage French Metis Linen Sheets</figcaption>
+        </figure>
+        <div class="entry-body">
+          <p>I am a sucker for a good textile. I’ll buy fabrics just because I’m curious what they’ll feel like. My favorite fabric is the cotton waffle on a vintage set of Italian naval bathrobes that I bought on military surplus. God damn it’s nice. What happened to that kind of quality?</p>
+          <p>If you’re looking to dress your bed in something of that quality today, the best I’ve found are L. L. Bean Egyption Cotton Percale Sheets. They’re not perfect, but they’re very good.</p>
+          <p>If you’re willing to go hunting, start searching for vintage French Metis, which is a cotton-linen blend. Metis sheets are the ones you see in movies, blowing in the wind outside a cottage in the warm Tuscan sun. They are made to last, unlike most everything these days which is designed to intentionally degrade so you have to buy it again. I tried modern Linen sheets from businesses like Rough Linen and Cultivar. These websites taught the legend of linen of old and claim that they are the modern reincarnation. Alas, they are not. My Rough Linen sheets didn’t make it through a single year of use (and I took pretty darn immaculate care of them). My brother returned his Cultivar sheets almost immediately because of weak fabric and poorly stitched seams. It’s cliche, but they just don’t make things like they used to.</p>
+          <p>If you want, you can consider picking up a pair of vintage pure-linen sheets as well, but there’s a reason that long-staple cotton was the currency of yesteryear. Whether under the name of “egyptian” or “sea island”, cotton is an ideal fabric, made better only by the rigidity provided by a linen blend. Pure linen is for dish-rags (see dish-rags).</p>
+          
+        </div>
+      </div>
+      <a class="next" href="#herban"><span>Next · 08</span><strong>Herban Cowboy Deodorant - Dusk</strong></a>
+    </article>
+
+    <article class="entry" id="herban">
+      <header class="entry-head">
+        <span class="entry-num">08<span class="of"> / 16</span></span>
+        <h2>Herban Cowboy Deodorant - Dusk</h2>
+      </header>
+      <div class="entry-grid">
+        <figure class="plate">
+          <div class="plate-img"><img src="assets/herban.jpg" alt="A stick of Herban Cowboy Dusk deodorant" loading="lazy"></div>
+          <figcaption>Fig. 08 — Herban Cowboy Deodorant - Dusk</figcaption>
+        </figure>
+        <div class="entry-body">
+          <p>If you look up this deodorant, you’ll see a lot of content about how it’s vegan, plant-based, eco-friendly, cruelty-free, and infused with essential oils. That’s all great, but it’s not the reason it’s on the list of good things. It’s on the list because it feels and smells better than any other deodorant on the market.</p>
+          <p>We found this deodorant at the Wheatsfield cooperative in Ames, Iowa almost two decades ago, and have used it ever since. While a million deodorant fads have come and gone (see Old Spice and Axe body spray commercials), Dusk by Herban Cowboy has stayed the same–and thank goodness for that.</p>
+          <p>Imagine picking a fresh leaf of sage in a dark forest and rolling it into a ball with your fingers to release its scent. That’s what Dusk smells like. It’s subtle enough to not overpower your natural pheromones, yet strong enough to cover up a day of standard exertion.</p>
+          <p>Note that this is a deodorant, not an antiperspirant, so it’s not going to stop you from sweating. If you’re going to an outdoor summer wedding, you’ll likely want to suffer the claminess of a full antiperspirant like Mitchum’s for the day. Don’t worry, you’ll be back to Dusk the next day.</p>
+          
+        </div>
+      </div>
+      <a class="next" href="#klatch"><span>Next · 09</span><strong>Klatch Coffee - WBC World&#x27;s Best Espresso</strong></a>
+    </article>
+
+    <article class="entry" id="klatch">
+      <header class="entry-head">
+        <span class="entry-num">09<span class="of"> / 16</span></span>
+        <h2>Klatch Coffee - WBC World&#x27;s Best Espresso</h2>
+      </header>
+      <div class="entry-grid">
+        <figure class="plate">
+          <div class="plate-img"><img src="assets/klatch.jpg" alt="A bag of Klatch WBC espresso beside a portafilter" loading="lazy"></div>
+          <figcaption>Fig. 09 — Klatch Coffee - WBC World&#x27;s Best Espresso</figcaption>
+        </figure>
+        <div class="entry-body">
+          <p>Let me start by saying that I hate the self-aggrandizing name of this product, that I hate the childish design of the bag, and that I hate the fact that I run out of it so quickly each time I have it.</p>
+          <p>The fact is, this is the best espresso I’ve ever tasted, so everything else doesn’t matter.</p>
+          <p>As with many people, I spiked hard on coffee during the COVID pandemic. I brewed every type of bean in every manner available, I sourced and roasted my own beans in reconfigured popcorn machines, and I purchased several mugs for the sole purpose of improving by failed latte art.</p>
+          <p>Through it all, my Breville BES870XL espresso machine was the main workhorse, making at least three doubles a day. Having worked through countless beans, Klatch Coffee’s WBC Espresso is the one I can’t stop thinking about. It’s smooth citrus flavor and clean yet robust finish makes it perfect on its own, or in milk drinks.</p>
+          <p>This espresso has won a lot of awards, so it’s understandable for the brand to celebrate that by naming the blend “World’s Best Espresso”. But, from an aesthetic perspective, it does make you feel like Buddy from Elf buying the “World’s Best Coffee” from a random diner in the city. The difference is that in this case, you are.</p>
+          
+        </div>
+      </div>
+      <a class="next" href="#lulu"><span>Next · 10</span><strong>Lululemon Surge Jogger</strong></a>
+    </article>
+
+    <article class="entry" id="lulu">
+      <header class="entry-head">
+        <span class="entry-num">10<span class="of"> / 16</span></span>
+        <h2>Lululemon Surge Jogger</h2>
+      </header>
+      <div class="entry-grid">
+        <figure class="plate">
+          <div class="plate-img"><img src="assets/lulu.jpg" alt="Lululemon Surge joggers worn with running shoes" loading="lazy"></div>
+          <figcaption>Fig. 10 — Lululemon Surge Jogger</figcaption>
+        </figure>
+        <div class="entry-body">
+          <p>I end up wearing these joggers for some portion of almost every day (I own two pairs, ok?). They’re well fitted, stylish, performant, and make you simultaneously feel like a track star and a venerated yogi.</p>
+          <p>Joggers have been making waves the past few years, and every brand is trying to get in on it. While there are honorable mentions in this category (Vuori Performance Joggers), it’s Lululemon who got it right with their Surge Jogger–not their ABC Jogger.</p>
+          <p>The jogger was meant to be jogged in, but many are heavy and stuffy. The Surge is light, athletic, and well constructed. You’ll be just as comfortable sprinting in them as you will be wearing them on a long international flight, or styling them up for a night out.</p>
+          <p>Thoughtful, yet subtle zippers are the key. Both main pockets can be zipped when traveling, and the leg tappers to an attractive finish that can be opened up with a zipper to take the joggers on and off quickly after warming up for your soccer match.</p>
+          
+        </div>
+      </div>
+      <a class="next" href="#westcott"><span>Next · 11</span><strong>Westcott Clear Ruler</strong></a>
+    </article>
+
+    <article class="entry" id="westcott">
+      <header class="entry-head">
+        <span class="entry-num">11<span class="of"> / 16</span></span>
+        <h2>Westcott Clear Ruler</h2>
+      </header>
+      <div class="entry-grid">
+        <figure class="plate">
+          <div class="plate-img"><img src="assets/westcott.jpg" alt="A clear Westcott ruler with a built-in protractor" loading="lazy"></div>
+          <figcaption>Fig. 11 — Westcott Clear Ruler</figcaption>
+        </figure>
+        <div class="entry-body">
+          <p>Some lines aren’t straight. Some lines don’t need to be straight. But sometimes it would be better if they were straight. And for those lines you take out a ruler. Better yet, a see-through ruler with centimeters, inches, and a protractor.</p>
+          <p>Notes have never looked so crisp. Your folds, precise. Your life is origami, and you have found your line.</p>
+          <div class="buys"><a class="buy" href="https://www.amazon.com/Westcott-Engineers-Protractor-Transparent-W-8/dp/B0091G6U9Y?ref_=ast_sto_dp&amp;th=1" target="_blank" rel="noopener">Buy it — Amazon <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+      <a class="next" href="#kai"><span>Next · 12</span><strong>Kai 8” Dressmaking Shears 5210</strong></a>
+    </article>
+
+    <article class="entry" id="kai">
+      <header class="entry-head">
+        <span class="entry-num">12<span class="of"> / 16</span></span>
+        <h2>Kai 8” Dressmaking Shears 5210</h2>
+      </header>
+      <div class="entry-grid">
+        <figure class="plate">
+          <div class="plate-img"><img src="assets/kai.jpg" alt="Kai 8-inch dressmaking shears with black handles" loading="lazy"></div>
+          <figcaption>Fig. 12 — Kai 8” Dressmaking Shears 5210</figcaption>
+        </figure>
+        <div class="entry-body">
+          <p>Have you ever picked up a pair of old dressmaking shears and just listened to them?</p>
+          <p>I know a tailor who has pair of German shears that he brought to the states from Lebanon more than 20 years ago. He’s sharpened them repeatedly and they still have more metal on them than the ones he’s purchased since. If you can find or inherit a pair like this, treasure what you have. For the rest of us, these Kai shears, made in Japan, are the best substitute I have found. They are better than many scissors I have tested that are many times their price. Adding a touch of modernity, they are also ambidextrous and the rubber is soft on the knuckles. Well done, Kai.</p>
+          <div class="buys"><a class="buy" href="https://www.amazon.com/Kai-8-inch-Dressmaking-Shears-N5210/dp/B004MN72VG" target="_blank" rel="noopener">Buy it — Amazon <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+      <a class="next" href="#coach"><span>Next · 13</span><strong>Vintage Coach Water Buffalo Wallets and Purses</strong></a>
+    </article>
+
+    <article class="entry" id="coach">
+      <header class="entry-head">
+        <span class="entry-num">13<span class="of"> / 16</span></span>
+        <h2>Vintage Coach Water Buffalo Wallets and Purses</h2>
+      </header>
+      <div class="entry-grid">
+        <figure class="plate">
+          <div class="plate-img"><img src="assets/coach.jpg" alt="A vintage Coach water buffalo leather wallet with its original booklet" loading="lazy"></div>
+          <figcaption>Fig. 13 — Vintage Coach Water Buffalo Wallets and Purses</figcaption>
+        </figure>
+        <div class="entry-body">
+          <p>I almost hate to put this on here in fear that other people might buy out the vintage supply of Coach wallets and purses on eBay. If this blog ever takes off, though, I guess that might be the price we pay.</p>
+          <p>I discovered the quality of vintage coach leather when I found an old purse for my wife at a thrift-shop in Iowa City. With a little leather conditioner and a firm rub, the purse came back to life and has been a mainstay of her life for many years.</p>
+          <p>Things got even better when my brother and I discovered the “water buffalo” line. Wallets and purses made from this rare leather hold up better than any modern boutique or cottage industry counterpart. They’re incredible. They age better than a beloved baseball glove. And we might not need to be carrying cards around with us much longer, while we do, I’ll be carrying them in one of these.</p>
+          
+        </div>
+      </div>
+      <a class="next" href="#duralex"><span>Next · 14</span><strong>Duralex Glasses</strong></a>
+    </article>
+
+    <article class="entry" id="duralex">
+      <header class="entry-head">
+        <span class="entry-num">14<span class="of"> / 16</span></span>
+        <h2>Duralex Glasses</h2>
+      </header>
+      <div class="entry-grid">
+        <figure class="plate">
+          <div class="plate-img"><img src="assets/duralex.jpg" alt="A Duralex Picardie glass tumbler" loading="lazy"></div>
+          <figcaption>Fig. 14 — Duralex Glasses</figcaption>
+        </figure>
+        <div class="entry-body">
+          <p>Maintaining an organized and cohesive kitchen will require that you resist the urge to purchase any other glasses other than these. You will go to the store and see other cool tumblers. You will go to a brewery and someone will offer you a souvenir hefeweizen glass. Resist.</p>
+          <p>The duralex picardie tumbler is sitting on the table of a street cafe in Paris. It is in Daniel Craig’s hand when he slams whiskey in Casino Royale. It is in your grandmother’s cupboard. It is everywhere. And it is perfect. Its nonagonal shape is somehow perfect for a human hand. It comes in multiple sizes. 8oz is perfect for a glass of juice or milk. 10oz accomodates a block of ice and Jack, 12oz for water or a beer. 16oz becomes a little unruly in my opinion, and I keep a set of souvenir pint glasses collected from my favorite dives and breweries in this size. I guess I can’t even keep my own rules.</p>
+          <div class="buys"><a class="buy" href="https://www.amazon.com/Duralex-France-Picardie-Clear-Tumbler/dp/B00186098I/ref=sr_1_2?keywords=Duralex%2BGlasses&amp;qid=1658092581&amp;sr=8-2&amp;th=1" target="_blank" rel="noopener">Buy it — Amazon <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+      <a class="next" href="#calder"><span>Next · 15</span><strong>Calder 10 Inch Stirring Spoon #4010</strong></a>
+    </article>
+
+    <article class="entry" id="calder">
+      <header class="entry-head">
+        <span class="entry-num">15<span class="of"> / 16</span></span>
+        <h2>Calder 10 Inch Stirring Spoon #4010</h2>
+      </header>
+      <div class="entry-grid">
+        <figure class="plate">
+          <div class="plate-img"><img src="assets/calder.jpg" alt="Calder stainless stirring spoons, slotted and solid" loading="lazy"></div>
+          <figcaption>Fig. 15 — Calder 10 Inch Stirring Spoon #4010</figcaption>
+        </figure>
+        <div class="entry-body">
+          <p>Beware: your friends and family will try to steal these from you. You may try to curb this by purchasing them each a spoon as a holiday present, but alas, their friends will steal theirs, and the pilfering will continue.</p>
+          <p>Alas, you will need to continually replenish both the slotted and solid versions of this spoon. And when you do so, you will need to navigate the website to find this exact 10 inch “stirring” spoon. You do not want the “serving” spoon (with its excessive tailpiece). You do not want the 8 inch stirring spoon (no hole for hanging). You do not want the 13 inch stirring spoon (the flange is weird at the hilt). You want the 10 inch stirring spoon. Buy extras.</p>
+          <p>While you’re there, consider picking up some ladles (any length and model is fine) and pair of the scalloped tongs. I’m honestly not sure where I found this spoon, originally. I probably stole it.</p>
+          <div class="buys"><a class="buy" href="https://www.richcraftstainless.com/product-page/10-inch-stirring-spoon-4010" target="_blank" rel="noopener">Buy it — Richcraft Stainless <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+      <a class="next" href="#imabari"><span>Next · 16</span><strong>Imabari Waffled Bath Towels</strong></a>
+    </article>
+
+    <article class="entry" id="imabari">
+      <header class="entry-head">
+        <span class="entry-num">16<span class="of"> / 16</span></span>
+        <h2>Imabari Waffled Bath Towels</h2>
+      </header>
+      <div class="entry-grid">
+        <figure class="plate">
+          <div class="plate-img"><img src="assets/imabari.jpg" alt="An off-white Imabari waffle bath towel" loading="lazy"></div>
+          <figcaption>Fig. 16 — Imabari Waffled Bath Towels</figcaption>
+        </figure>
+        <div class="entry-body">
+          <p>There is a company called Onsen that has recently dominated the market for cotton waffle bath towels. They have done well. They make great towels. But they are not Imabari towels.</p>
+          <p>The majority of towels sold in Japan are still made in the city of Imabari. Deep cuts through the whirlwind of online ads and reviews surrounding Onsen reveal a few comparisons between the two towels. I prefer Imabari. And most surprising of all, they can be much, much cheaper.</p>
+          <p>But there are two brands of Imabari towels that I have found which will deliver to the US for a nominal fee:</p>
+          <p>The first is Hiorie Towels. Hiorie towels have a wider waffle than Onsen towels, and also have a tighter, denser knit:</p>
+          <p>The second is I-ori towels, which have a narrower waffle pattern, more similar to the towels imported by The Citizenry:</p>
+          <div class="buys"><a class="buy" href="https://luxcras.com/products/wflbt999001" target="_blank" rel="noopener">Hiorie — Luxcras <span aria-hidden="true">↗</span></a><a class="buy" href="https://i-ori.com/product/imabari-waffle-towel?attribute_pa_size=bath-towel-130x68cm&amp;attribute_pa_color=off-white" target="_blank" rel="noopener">I-ori <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+      <a class="next" href="#index"><span>End of the list</span><strong>Back to the index ↑</strong></a>
+    </article>
+
+  </main>
+
+  <footer>
+    <div class="f-title">A Few <em>Good</em> Things</div>
+    <div class="f-meta">
+      Seth &amp; Ethan Forsgren<br>
+      Written 2022–23<br>
+      <a href="#index">Back to the index ↑</a>
+    </div>
+  </footer>
+
+</div>
+<script>
+  var bar = document.getElementById('progress');
+  function tick(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  document.addEventListener('scroll', tick, {passive:true});
+  tick();
+</script>
 </body>
 </html>
